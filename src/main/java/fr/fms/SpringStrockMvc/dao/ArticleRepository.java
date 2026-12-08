@@ -40,13 +40,13 @@ public interface ArticleRepository extends JpaRepository<Article, Integer> {
     List<Article> findAllByBrandAndDescriptionContains(String brand, String descriptionLike);
 
     // find all articles corresponding to Category Id
-    List<Article> findByCategoryId(Long categoryId);
+    //List<Article> findByCategoryId(Long categoryId);
 
     // find all articles corresponding to Category Name
-    List<Article> findByCategoryName(String name);
+    // List<Article> findByCategoryName(String name);
 
     // find all articles corresponding to Category Name ignoring Case
-    List<Article> findByCategoryNameIgnoreCase(String name);
+    //List<Article> findByCategoryNameIgnoreCase(String name);
 
     // return if article with this name exists
     boolean existsByName(String name);
