@@ -72,7 +72,7 @@ public class SpringStrockMvcApplication {
 			System.out.println("Lancement du run SpringShopJpaApplication");
 
 			System.out.println("---------------");
-			CreateData createData = new CreateData(articleRepository, categoryRepository);
+			CreateData createData = new CreateData(articleRepository);
 			createData.runInit();
 
 
