@@ -33,6 +33,20 @@ public class Article {
     private String brand;
 
     /**
+     * category foreign key column in the Article table
+     *
+     * @ManyToOne:
+     * indicates that multiple Article entities (Many)
+     * can reference a single Category entity (One).
+     * This is the relationship defined on the
+     * side of the table containing the foreign key.
+     *
+     */
+    @ManyToMany
+    @JoinColumn(name = "idCategory", nullable = false)
+    private Category category;
+
+    /**
      * Description of the article
      * Specific annotation to ask hibernate to have a TEXT SQL type in the column
      */
@@ -50,7 +64,17 @@ public class Article {
      * the maximum number of digits after the decimal point.
      */
     @Column(precision = 10, scale = 2)
-    private BigDecimal price;
+    private BigDecimal price = null;
+
+    /**
+     * State of Article active or unactive
+     *
+     * By default, the status is active.
+     * However, if a category is deleted,
+     * it will be set to inactive.
+     */
+    @Column(nullable = false)
+    private boolean active = true;
 
     public Article(String name, String brand, String description, BigDecimal price) {
         this.name = name;
@@ -58,5 +82,4 @@ public class Article {
         this.description = description;
         this.price = price;
     }
-
 }
