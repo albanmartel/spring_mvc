@@ -53,6 +53,10 @@ public class Category {
     @Column(nullable = false)
     private boolean active = true;
 
+    public Category(String name) {
+        this.nameCategory = name;
+    }
+
     public Category(String name, String description) {
         this.nameCategory = name;
         this.descriptionCategory = description;
