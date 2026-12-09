@@ -2,7 +2,6 @@ package fr.fms.SpringStrockMvc.business;
 
 import fr.fms.SpringStrockMvc.dao.ArticleRepository;
 import fr.fms.SpringStrockMvc.entities.Article;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 // To use Logger
@@ -12,10 +11,11 @@ import org.slf4j.LoggerFactory;
 @Component
 public class CreateData {
 
-    @Autowired
-    private ArticleRepository articleRepository;
+    private final ArticleRepository articleRepository;
 
     private static final Logger log = LoggerFactory.getLogger(CreateData.class);
+
+    private static final String SAMSUNG = "Samsung";
 
     public CreateData(ArticleRepository articleRepository) {
         this.articleRepository = articleRepository;
@@ -63,21 +63,21 @@ public class CreateData {
             );
             articleRepository.save(new Article(
                             "S9",
-                            "Samsung",
+                            SAMSUNG,
                             "Le Samsung Galaxy S9 est un smartphone Android haut de gamme de type phablette sorti en 2018. Il dispose d'un écran Super AMOLED, d'un appareil photo à double ouverture, d'une batterie de 3 000 mAh et d'un processeur Snapdragon 845 ou Exynos 9810 selon les zones géographiques.",
                             250.0
                     )
             );
             articleRepository.save(new Article(
                             "S8",
-                            "Samsung",
+                            SAMSUNG,
                             "Le Samsung Galaxy S8 est un smartphone Android haut de gamme de type phablette présenté en 2017. Il dispose d'un écran Super AMOLED incurvé de 5,8 pouces, d'un processeur Exynos ou Snapdragon, et d'un appareil photo de 12 Mpx.",
                             250.0
                     )
             );
             articleRepository.save(new Article(
                     "Galaxy Tab S10",
-                    "Samsung",
+                    SAMSUNG,
                     """
                             L’IA accessible à tous
                             Des fonctionnalités IA pour retoucher ses photos et faciliter son quotidien, avec Gemini et Entourer pour chercher
@@ -93,7 +93,7 @@ public class CreateData {
             ));
             articleRepository.save(new Article(
                             "GalaxyS42",
-                            "Samsung",
+                            SAMSUNG,
                             "The Galaxy S4 is Samsung's flagship device for 2013. The S 4 ups the ante of its predecessor thanks to a 5\" 1080p Super AMOLED display (PenTile 441 ppi), a pseudo octa-core Samsung Exynos 5410 or quad-core Qualcomm Snapdragon 600 (depending on region), 2 gigs of RAM, up to 64 gigs of storage",
                             1000.0
                     )
