@@ -3,6 +3,8 @@ package fr.fms.SpringStrockMvc.entities;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
+
 @Entity
 /**
  * @Data includes
@@ -39,13 +41,22 @@ public class Article {
 
     /**
      * Price of Article
+     *
+     * precision = 10 (total precision):
+     * the maximum total number of digits
+     * that the number can contain (whole number and decimal part combined).
+     *
+     * scale = 2 (scale / decimal places):
+     * the maximum number of digits after the decimal point.
      */
-    private Double price;
+    @Column(precision = 10, scale = 2)
+    private BigDecimal price;
 
-    public Article(String name, String brand, String description, Double price) {
+    public Article(String name, String brand, String description, BigDecimal price) {
         this.name = name;
         this.brand = brand;
         this.description = description;
         this.price = price;
     }
+
 }
