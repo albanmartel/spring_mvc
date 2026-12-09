@@ -1,7 +1,9 @@
 package fr.fms.SpringStrockMvc.business;
 
 import fr.fms.SpringStrockMvc.dao.ArticleRepository;
+import fr.fms.SpringStrockMvc.dao.CategoryRepository;
 import fr.fms.SpringStrockMvc.entities.Article;
+import fr.fms.SpringStrockMvc.entities.Category;
 import org.springframework.stereotype.Component;
 
 // To use Logger
@@ -16,18 +18,34 @@ public class CreateData {
 
     private final ArticleRepository articleRepository;
 
+    private final CategoryRepository categoryRepository;
+
     private static final Logger log = LoggerFactory.getLogger(CreateData.class);
 
     private static final String SAMSUNG = "Samsung";
 
-    public CreateData(ArticleRepository articleRepository) {
+    public CreateData(ArticleRepository articleRepository, CategoryRepository categoryRepository) {
         this.articleRepository = articleRepository;
+        this.categoryRepository = categoryRepository;
     }
 
     public void runInit() {
         log.info("__________Starting of CreateData _______________________.");
         log.info("If this hasn't been done yet, Enter data into the database.");
-        if (articleRepository.count() == 0) {
+        if (categoryRepository.count() == 0 && articleRepository.count() == 0) {
+            log.info("Database is empty: insert initial data");
+            Category osCategory = new Category("Systèmes d'exploitation");
+            Category hardWareCategory = new Category("Matériel informatique");
+            Category smartphoneCategory = new Category("Smartphone");
+            Category pcCategory = new Category("PC");
+            Category tabletCategory = new Category("Tablette");
+            Category bookCategory = new Category("Book");
+            categoryRepository.save(osCategory);
+            categoryRepository.save(hardWareCategory);
+            categoryRepository.save(smartphoneCategory);
+            categoryRepository.save(pcCategory);
+            categoryRepository.save(tabletCategory);
+            categoryRepository.save(bookCategory);
 
             articleRepository.save(new Article(
                             "Fenetose 12",
@@ -92,7 +110,7 @@ public class CreateData {
                             Pour prendre des notes, vous organiser et libérer votre créativité
                             Un écosystème qui vous facilite la vie
                             Pour gagner du temps grâce aux interactions intuitives et fluides entre vos appareils Galaxy""",
-                            new BigDecimal("649.99")
+                    new BigDecimal("649.99")
             ));
             articleRepository.save(new Article(
                             "GalaxyS42",
