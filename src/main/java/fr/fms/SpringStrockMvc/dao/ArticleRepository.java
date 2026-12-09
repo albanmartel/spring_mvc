@@ -3,11 +3,14 @@ package fr.fms.SpringStrockMvc.dao;
 
 import fr.fms.SpringStrockMvc.entities.Article;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-public interface ArticleRepository extends JpaRepository<Article, Integer> {
+public interface ArticleRepository extends JpaRepository<Article, Long> {
 
     // find all Articles
     List<Article> findAll();
@@ -58,7 +61,6 @@ public interface ArticleRepository extends JpaRepository<Article, Integer> {
     boolean existsById(Integer id);
 
     // traditional method for deleting an article
-    @Override
     void deleteById(Integer integer);
 
     // safer method for deleting an article
@@ -70,4 +72,15 @@ public interface ArticleRepository extends JpaRepository<Article, Integer> {
         deleteById(id);
         return true;
     }
+
+
+    /**
+     * Deactivates all articles belonging to the given category.
+     *
+     * @param categoryId the identifier of the category
+     * @return the number of updated articles
+     */
+    @Modifying(clearAutomatically = true)
+    @Query("UPDATE Article a SET a.active = false WHERE a.category.id = :categoryId")
+    int deactivateByCategoryId(@Param("categoryId") Long categoryId);
 }
