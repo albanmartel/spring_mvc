@@ -4,12 +4,13 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
+/**
+ * @Data includes
+ * @Getter, @Setter, @ToString, @EqualsAndHashCode and @RequiredArgsConstructor.
+ */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@ToString
-@Getter
-@Setter
 public class Article {
 
     /**
