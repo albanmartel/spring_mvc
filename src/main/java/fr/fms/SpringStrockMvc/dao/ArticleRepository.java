@@ -14,6 +14,11 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
 
     // find all Articles
     List<Article> findAll();
+    // find all active articles
+    List<Article> findByActiveTrue();
+
+    // find all unactive articles
+    List<Article> findByActiveFalse();
 
     // find all Articles order by name and alphabetical order
     List<Article> findAllByOrderByNameArticleAsc();
