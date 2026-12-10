@@ -1,4 +1,4 @@
-package fr.fms.SpringStrockMvc.business;
+package fr.fms.SpringStrockMvc.service;
 
 import fr.fms.SpringStrockMvc.dao.ArticleRepository;
 import fr.fms.SpringStrockMvc.dao.CategoryRepository;
