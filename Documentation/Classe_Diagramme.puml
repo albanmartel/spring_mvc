@@ -1,0 +1,99 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  CANCELLED
+}
+
+enum SupplyStatus {
+  ORDERED
+  RECEIVED
+  CANCELLED
+}
+
+class Category {
+  - idCategory : Long
+  - nameCategory : String
+  - descriptionCategory : String
+}
+
+class Article {
+  - idArticle : Long
+  - nameArticle : String
+  - brand : String
+  - descriptionArticle : String
+  - price : BigDecimal
+}
+
+class Stock {
+  - idStock : Long
+  - quantity : Integer
+  - reorderThreshold : Integer
+  - lastUpdated : LocalDateTime
+  + hasEnoughStock(qty : Integer) : boolean
+  + decreaseStock(qty : Integer) : void
+  + increaseStock(qty : Integer) : void
+}
+
+class UserAccount {
+  - idUserAccount : Long
+  - username : String
+  - password : String
+  - active : boolean
+}
+
+class CustomerOrder {
+  - idCustomerOrder : Long
+  - createdAt : LocalDateTime
+  - totalAmount : BigDecimal
+  + addLine(line : CustomerOrderLine) : void
+}
+
+class CustomerOrderLine {
+  - idCustomerOrderLine: Long
+  - quantityCustomerOrderLine : Integer
+  - unitPrice : BigDecimal
+}
+
+class Supplier {
+  - idSupplier : Long
+  - nameSupplier : String
+}
+
+class SupplierOrder {
+  - idSupplierOrder : Long
+  - createdAt : LocalDateTime
+  + addLine(line : SupplierOrderLine) : void
+}
+
+class SupplierOrderLine {
+  - idSupplierOrderLine  : Long
+  - quantitySupplierOrderLine : Integer
+  - unitCost : BigDecimal
+}
+
+Category "1" --> "0..*" Article : contient >
+Stock "1" --> "1" Article : concerne >
+
+UserAccount "1" --> "0..*" CustomerOrder : passe >
+CustomerOrder "1" --> "1..*" CustomerOrderLine : compose >
+CustomerOrderLine "0..*" --> "1" Article : référence >
+
+Supplier "0..1" --> "0..*" SupplierOrder : fournit >
+UserAccount "1" --> "0..*" SupplierOrder : initie >
+SupplierOrder "1" --> "1..*" SupplierOrderLine : compose >
+SupplierOrderLine "0..*" --> "1" Article : réapprovisionne >
+
+UserAccount --> "1" Role : possède >
+CustomerOrder --> "1" OrderStatus : a pour statut >
+SupplierOrder --> "1" SupplyStatus : a pour statut >
+@enduml
