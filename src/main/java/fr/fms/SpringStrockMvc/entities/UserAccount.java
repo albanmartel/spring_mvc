@@ -1,9 +1,6 @@
 package fr.fms.SpringStrockMvc.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
@@ -36,4 +33,12 @@ public class UserAccount {
      * user account state
      */
     private boolean active;
+
+    /**
+     * defines the user’s status based on
+     * a role enumeration: user or administrator.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role role;
 }
