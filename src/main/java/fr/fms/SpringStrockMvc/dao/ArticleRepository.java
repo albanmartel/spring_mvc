@@ -16,10 +16,10 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     List<Article> findAll();
 
     // find all Articles order by name and alphabetical order
-    List<Article> findAllByOrderByNameAsc();
+    List<Article> findAllByOrderByNameArticleAsc();
 
     // find all Articles order by name and reverse alphabetical order
-    List<Article> findAllByOrderByNameDesc();
+    List<Article> findAllByOrderByNameArticleDesc();
 
     // find all Articles corresponding to a specific brand
     List<Article> findByBrand(String brand);
@@ -34,42 +34,42 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     List<Article> findByBrandAndPriceGreaterThan(String brandLike, double price);
 
     // find an article by its name
-    Article findByName(String name);
+    Article findByNameArticle(String name);
 
     // find an article by its name containing a motive ignoring case
-    Article findByNameIgnoreCase(String name);
+    Article findByNameArticleIgnoreCase(String name);
 
     // find all articles containing a specific description and brand
-    List<Article> findAllByBrandAndDescriptionContains(String brand, String descriptionLike);
+    List<Article> findAllByBrandAndDescriptionArticleContains(String brand, String descriptionLike);
 
     // find all articles corresponding to Category Id
-    //List<Article> findByCategoryId(Long categoryId);
+    List<Article> findByCategory_IdCategory(Long categoryId);
 
     // find all articles corresponding to Category Name
-    // List<Article> findByCategoryName(String name);
+    List<Article> findByCategory_NameCategory(String name);
 
     // find all articles corresponding to Category Name ignoring Case
-    //List<Article> findByCategoryNameIgnoreCase(String name);
+    List<Article> findByCategory_NameCategoryIgnoreCase(String name);
 
     // return if article with this name exists
-    boolean existsByName(String name);
+    boolean existsByNameArticle(String name);
 
     // return if article with this name exists, the case is ignoring in the name
-    boolean existsByNameIgnoreCase(String name);
+    boolean existsByNameArticleIgnoreCase(String name);
 
     // test if Article corresponding to Id exists
-    boolean existsById(Integer id);
+    boolean existsByIdArticle(Integer id);
 
     // traditional method for deleting an article
-    void deleteById(Integer integer);
+    void deleteByIdArticle(Integer integer);
 
     // safer method for deleting an article
     @Transactional
     default boolean deleteByIdSafe(Integer id){
-        if (!existsById(id)) {
+        if (!existsByIdArticle(id)) {
             return false;
         }
-        deleteById(id);
+        deleteByIdArticle(id);
         return true;
     }
 
@@ -77,10 +77,11 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     /**
      * Deactivates all articles belonging to the given category.
      *
-     * @param categoryId the identifier of the category
-     * @return the number of updated articles
+     * @param id the identifier of the category
+     * @return the number of updated rows
+     * (1 if deactivated, 0 if not found)
      */
     @Modifying(clearAutomatically = true)
-    @Query("UPDATE Article a SET a.active = false WHERE a.category.id = :categoryId")
-    int deactivateByCategoryId(@Param("categoryId") Long categoryId);
+    @Query("UPDATE Article a SET a.active = false WHERE a.category.idCategory = :id")
+    int deactivateByCategoryId(@Param("id") Long id);
 }
