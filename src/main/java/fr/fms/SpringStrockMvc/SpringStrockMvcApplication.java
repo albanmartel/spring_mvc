@@ -1,5 +1,6 @@
 package fr.fms.SpringStrockMvc;
 
+import fr.fms.SpringStrockMvc.dao.CategoryRepository;
 import fr.fms.SpringStrockMvc.service.CreateData;
 import fr.fms.SpringStrockMvc.dao.ArticleRepository;
 import io.github.cdimascio.dotenv.Dotenv;
@@ -22,8 +23,11 @@ public class SpringStrockMvcApplication {
 	public class SpringShopJpaApplication implements CommandLineRunner {
 		private final ArticleRepository articleRepository;
 
-		public SpringShopJpaApplication(ArticleRepository articleRepository) {
+		private final CategoryRepository categoryRepository;
+
+		public SpringShopJpaApplication(ArticleRepository articleRepository, CategoryRepository categoryRepository) {
 			this.articleRepository = articleRepository;
+			this.categoryRepository = categoryRepository;
 		}
 
 		/**
@@ -72,7 +76,7 @@ public class SpringStrockMvcApplication {
 			System.out.println("Lancement du run SpringShopJpaApplication");
 
 			System.out.println("---------------");
-			CreateData createData = new CreateData(articleRepository);
+			CreateData createData = new CreateData(articleRepository, categoryRepository);
 			createData.runInit();
 
 
