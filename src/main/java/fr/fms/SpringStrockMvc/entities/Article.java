@@ -25,7 +25,7 @@ public class Article {
     /**
      * Name of the article.
      */
-    private String name;
+    private String nameArticle;
 
     /**
      * Brand of the article.
@@ -51,7 +51,7 @@ public class Article {
      * Specific annotation to ask hibernate to have a TEXT SQL type in the column
      */
     @Column(columnDefinition = "TEXT")
-    private String description;
+    private String descriptionArticle;
 
     /**
      * Price of Article
@@ -76,10 +76,10 @@ public class Article {
     @Column(nullable = false)
     private boolean active = true;
 
-    public Article(String name, String brand, String description, BigDecimal price) {
-        this.name = name;
+    public Article(String nameArticle, String brand, String descriptionArticle, BigDecimal price) {
+        this.nameArticle = nameArticle;
         this.brand = brand;
-        this.description = description;
+        this.descriptionArticle = descriptionArticle;
         this.price = price;
     }
 }
