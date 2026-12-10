@@ -1,8 +1,7 @@
-package fr.fms.SpringStrockMvc.web;
+package fr.fms.SpringStrockMvc.controller;
 
 
-import fr.fms.SpringStrockMvc.business.ArticleService;
-import fr.fms.SpringStrockMvc.dao.ArticleRepository;
+import fr.fms.SpringStrockMvc.service.ArticleService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
