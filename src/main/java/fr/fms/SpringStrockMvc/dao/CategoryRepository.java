@@ -12,15 +12,14 @@ import java.util.Optional;
 
 public interface CategoryRepository extends JpaRepository<Category, Long> {
     // Searches for a category whose name exactly matches the provided value.
-    Category findByName(String Name);
+    Category findBy_NameCategory(String Name);
 
     // Searches for a category whose name contains the specified value.
-    Category findByNameContains(String Name);
+    Category findBy_NameCategoryContains(String Name);
 
     // Searches for a category by its ID.
     // “Optional” accounts for the case where no category matches.
-    //Category findById(Integer id);
-    //Optional<Category> findById(long id);
+    Optional<Category> findBy_IdCategory(long id);
 
     // Find all By Name alphabetical order
     List<Category> findAllByOrderBy_NameCategoryAsc();
