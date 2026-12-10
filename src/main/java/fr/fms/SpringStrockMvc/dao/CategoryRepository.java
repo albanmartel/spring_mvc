@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface CategoryRepository extends JpaRepository<Category, Long> {
     // Searches for a category whose name exactly matches the provided value.
@@ -22,19 +23,22 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
     //Optional<Category> findById(long id);
 
     // Find all By Name alphabetical order
-    List<Category> findAllByOrderByNameAsc();
+    List<Category> findAllByOrderBy_NameCategoryAsc();
 
     // Find all By Name reverse alphabetical order
-    List<Category> findAllByOrderByNameDesc();
+    List<Category> findAllByOrderBy_NameCategoryDesc();
+
+    // Find all the active categories
+    List<Category> findByActiveTrue();
 
     // return if a corresponding name category exists, case is ignore
-    boolean existsByNameIgnoreCase(String name);
+    boolean existsBy_NameCategoryIgnoreCase(String name);
 
     // return if a corresponding id category exists
-    boolean existsById(Long id);
+    boolean existsBy_IdCategory(Long id);
 
     // return the category corresponding to a name, case is ignore in the name
-    Category findByNameIgnoreCase(String name);
+    Optional<Category> findBy_NameCategoryIgnoreCase(String name);
 
     /**
      * Deactivates a category by setting its active status to false.
@@ -43,7 +47,7 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
      * @return the number of updated rows (1 if deactivated, 0 if not found)
      */
     @Modifying(clearAutomatically = true)
-    @Query("UPDATE Category c SET c.active = false WHERE c.id = :id")
+    @Query("UPDATE Category c SET c.active = false WHERE c.idCategory = :id")
     int deactivateById(@Param("id") Long id);
 
 
