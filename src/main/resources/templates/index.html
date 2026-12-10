@@ -1,11 +1,45 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nos Articles</title>
+    <title>Articles</title>
 </head>
 <body>
-    Tout va bien jusqu'ici :)    
+
+    <h1>Liste des articles</h1>
+
+    <p th:if="${#lists.isEmpty(articles)}">Aucun article disponible.</p>
+
+    <table th:if="${!#lists.isEmpty(articles)}">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Marque</th>
+                <th>Catégorie</th>
+                <th>Prix</th>
+                <th>Actif</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="article : ${articles}">
+                <td th:text="${article.idArticle}">1</td>
+                <td th:text="${article.nameArticle}">Clavier</td>
+                <td th:text="${article.brand}">Logitech</td>
+                <td th:text="${article.category != null ? article.category.nameCategory : '-'}">Périphériques</td>
+                <td th:text="${article.price}">99.99</td>
+                <td th:text="${article.active ? 'Oui' : 'Non'}">Oui</td>
+                <td>
+                    <form th:if="${article.active}"
+                          th:action="@{/articles/{id}/deactivate(id=${article.idArticle})}"
+                          method="post">
+                        <button type="submit">Désactiver</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
 </body>
 </html>
