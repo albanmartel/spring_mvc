@@ -39,7 +39,7 @@ public class ArticleService {
 
         String normalizedCategoryName = categoryName.trim();
 
-        Category category = categoryRepository.findBy_NameCategoryIgnoreCase(normalizedCategoryName)
+        Category category = categoryRepository.findByNameCategoryIgnoreCase(normalizedCategoryName)
                 .orElseThrow(() -> new IllegalArgumentException("Category not found: " + normalizedCategoryName));
 
         if (!category.isActive()) {
@@ -102,6 +102,7 @@ public class ArticleService {
 
     /**
      * allows you to return all active items
+     *
      * @return liste of active articles
      */
     public List<Article> getAllActiveArticles() {
@@ -114,8 +115,8 @@ public class ArticleService {
      * @return an article or an exception
      * if the article is not found
      */
-    public Article getArticleById(Long idArticle){
-               if (idArticle == null) {
+    public Article getArticleById(Long idArticle) {
+        if (idArticle == null) {
             throw new IllegalArgumentException("Article ID is required");
         }
         return articleRepository.findById(idArticle)
