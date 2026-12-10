@@ -1,6 +1,6 @@
 package fr.fms.SpringStrockMvc;
 
-import fr.fms.SpringStrockMvc.business.CreateData;
+import fr.fms.SpringStrockMvc.service.CreateData;
 import fr.fms.SpringStrockMvc.dao.ArticleRepository;
 import io.github.cdimascio.dotenv.Dotenv;
 import org.springframework.boot.CommandLineRunner;
