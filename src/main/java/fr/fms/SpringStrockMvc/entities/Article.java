@@ -20,7 +20,7 @@ public class Article {
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long idArticle;
 
     /**
      * Name of the article.
@@ -42,7 +42,7 @@ public class Article {
      * side of the table containing the foreign key.
      *
      */
-    @ManyToMany
+    @ManyToOne
     @JoinColumn(name = "idCategory", nullable = false)
     private Category category;
 
@@ -76,10 +76,11 @@ public class Article {
     @Column(nullable = false)
     private boolean active = true;
 
-    public Article(String nameArticle, String brand, String descriptionArticle, BigDecimal price) {
+    public Article(String nameArticle, String brand, String descriptionArticle, BigDecimal price, Category category) {
         this.nameArticle = nameArticle;
         this.brand = brand;
         this.descriptionArticle = descriptionArticle;
         this.price = price;
+        this.category = category;
     }
 }
