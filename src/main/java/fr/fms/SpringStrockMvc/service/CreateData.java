@@ -1,4 +1,4 @@
-package fr.fms.SpringStrockMvc.business;
+package fr.fms.SpringStrockMvc.service;
 
 import fr.fms.SpringStrockMvc.dao.ArticleRepository;
 import fr.fms.SpringStrockMvc.dao.CategoryRepository;
@@ -11,7 +11,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.math.BigDecimal;
-import java.text.Bidi;
 
 @Component
 public class CreateData {
