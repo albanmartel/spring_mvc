@@ -110,11 +110,11 @@ public class ArticleService {
     }
 
     /**
-     * @param articleId the ID of an article
+     * @param idArticle the ID of an article
      * @return an article or an exception
      * if the article is not found
      */
-    public Article getArticleById(Long articleId) {
+    public Article getArticleById(Long idArticle){
                if (idArticle == null) {
             throw new IllegalArgumentException("Article ID is required");
         }
