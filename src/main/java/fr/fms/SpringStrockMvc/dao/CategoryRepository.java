@@ -12,32 +12,32 @@ import java.util.Optional;
 
 public interface CategoryRepository extends JpaRepository<Category, Long> {
     // Searches for a category whose name exactly matches the provided value.
-    Category findBy_NameCategory(String Name);
+    Category findByNameCategory(String Name);
 
     // Searches for a category whose name contains the specified value.
-    Category findBy_NameCategoryContains(String Name);
+    Category findByNameCategoryContains(String Name);
 
     // Searches for a category by its ID.
     // “Optional” accounts for the case where no category matches.
-    Optional<Category> findBy_IdCategory(long id);
+    Optional<Category> findByIdCategory(long id);
 
     // Find all By Name alphabetical order
-    List<Category> findAllByOrderBy_NameCategoryAsc();
+    List<Category> findAllByOrderByNameCategoryAsc();
 
     // Find all By Name reverse alphabetical order
-    List<Category> findAllByOrderBy_NameCategoryDesc();
+    List<Category> findAllByOrderByNameCategoryDesc();
 
     // Find all the active categories
     List<Category> findByActiveTrue();
 
     // return if a corresponding name category exists, case is ignore
-    boolean existsBy_NameCategoryIgnoreCase(String name);
+    boolean existsByNameCategoryIgnoreCase(String name);
 
     // return if a corresponding id category exists
-    boolean existsBy_IdCategory(Long id);
+    boolean existsByIdCategory(Long id);
 
     // return the category corresponding to a name, case is ignore in the name
-    Optional<Category> findBy_NameCategoryIgnoreCase(String name);
+    Optional<Category> findByNameCategoryIgnoreCase(String name);
 
     /**
      * Deactivates a category by setting its active status to false.
