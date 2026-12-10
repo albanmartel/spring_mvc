@@ -3,6 +3,8 @@ package fr.fms.SpringStrockMvc.entities;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 /**
  * @Data includes
@@ -14,7 +16,7 @@ import lombok.*;
 public class Stock {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private long idStock;
 
     /**
      * quantity currently available in stock
@@ -30,6 +32,17 @@ public class Stock {
      * an administrator knows that an order needs to be placed with a supplier.
      */
     private Integer reorderThreshold;
+
+    /**
+     * a setting that allows you to record
+     * the date and time of the last stock update
+     */
+    @Column(nullable = false)
+    private LocalDateTime lastUpdated;
+
+    @OneToOne
+    @JoinColumn(name = "article_id", nullable = false, unique = true)
+    private Article article;
 
     public Stock(Integer quantity, Long stockId) {
         this.quantity = quantity;
